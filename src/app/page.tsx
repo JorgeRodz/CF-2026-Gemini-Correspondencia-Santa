@@ -1,11 +1,17 @@
 import BuzonSanta from "@/components/BuzonSanta";
 import ThemeToggle from "@/components/ThemeToggle";
-import { obtenerCartasRecientes } from "@/lib/store";
+import { obtenerCartasRecientesFirestore } from "@/lib/firestore";
+import { CartaReciente } from "@/lib/santa";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const cartasIniciales = obtenerCartasRecientes();
+export default async function HomePage() {
+  let cartasIniciales: CartaReciente[] = [];
+  try {
+    cartasIniciales = await obtenerCartasRecientesFirestore(20);
+  } catch (err) {
+    console.error("Error al cargar cartas iniciales de Firestore:", err);
+  }
 
   return (
     <main className="min-h-screen bg-papel-antiguo px-4 py-8 sm:px-6 lg:px-8 lg:py-12">

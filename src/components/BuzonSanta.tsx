@@ -1,10 +1,10 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { CartaRegistro, MAX_CARTA_LENGTH } from "@/lib/santa";
+import { CartaReciente, MAX_CARTA_LENGTH } from "@/lib/santa";
 
 interface BuzonSantaProps {
-  cartasIniciales: CartaRegistro[];
+  cartasIniciales: CartaReciente[];
 }
 
 type PestanaActiva = "postal" | "recientes";
@@ -37,11 +37,11 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
   const [cargandoRecientes, setCargandoRecientes] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [postalActual, setPostalActual] = useState<CartaRegistro | null>(
+  const [postalActual, setPostalActual] = useState<CartaReciente | null>(
     cartasIniciales[0] ?? null
   );
   const [cartasRecientes, setCartasRecientes] =
-    useState<CartaRegistro[]>(cartasIniciales);
+    useState<CartaReciente[]>(cartasIniciales);
 
   const aplicarSugerencia = (texto: string) => {
     setError(null);
@@ -56,9 +56,9 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
   const cargarRecientes = async () => {
     setCargandoRecientes(true);
     try {
-      const res = await fetch("/api/carta", { cache: "no-store" });
+      const res = await fetch("/api/cartas", { cache: "no-store" });
       if (!res.ok) return;
-      const data = (await res.json()) as { cartas?: CartaRegistro[] };
+      const data = (await res.json()) as { cartas?: CartaReciente[] };
       if (Array.isArray(data.cartas)) {
         setCartasRecientes(data.cartas);
       }
@@ -112,7 +112,7 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
 
       const data = (await res.json()) as {
         respuesta?: string;
-        carta?: CartaRegistro;
+        carta?: CartaReciente;
         error?: string;
       };
 
@@ -123,7 +123,7 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
         return;
       }
 
-      const nuevaPostal: CartaRegistro = data.carta
+      const nuevaPostal: CartaReciente = data.carta
         ? { ...data.carta, respuesta: data.respuesta }
         : {
             id: crypto.randomUUID(),
@@ -131,11 +131,11 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
             ciudad: ciudadLimpia,
             carta: cartaLimpia,
             respuesta: data.respuesta,
-            creadaEn: new Date().toISOString(),
+            createdAt: new Date().toISOString(),
           };
 
       setPostalActual(nuevaPostal);
-      setCartasRecientes((prev) => [nuevaPostal, ...prev].slice(0, 50));
+      setCartasRecientes((prev) => [nuevaPostal, ...prev].slice(0, 20));
       setCarta("");
     } catch {
       setError(
@@ -368,12 +368,14 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
                       {postalActual.respuesta}
                     </p>
 
-                    <div className="superficie-suave p-3.5 text-sm text-tinta/85">
-                      <span className="font-semibold text-tinta">
-                        Tu carta:
-                      </span>{" "}
-                      “{postalActual.carta}”
-                    </div>
+                    {postalActual.carta && (
+                      <div className="superficie-suave p-3.5 text-sm text-tinta/85">
+                        <span className="font-semibold text-tinta">
+                          Tu carta:
+                        </span>{" "}
+                        “{postalActual.carta}”
+                      </div>
+                    )}
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-dorado-brillo/35 pt-4 text-sm">
@@ -381,11 +383,11 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
                       Con cariño, Santa Claus 🎅
                     </span>
                     <time
-                      dateTime={postalActual.creadaEn}
+                      dateTime={postalActual.createdAt}
                       suppressHydrationWarning
                       className="text-xs font-medium text-tinta/70"
                     >
-                      {formatearFecha(postalActual.creadaEn)}
+                      {formatearFecha(postalActual.createdAt)}
                     </time>
                   </div>
                 </div>
@@ -438,15 +440,15 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
                         </span>
                       </p>
                       <time
-                        dateTime={item.creadaEn}
+                        dateTime={item.createdAt}
                         suppressHydrationWarning
                         className="text-xs font-medium text-tinta/70"
                       >
-                        {formatearFecha(item.creadaEn)}
+                        {formatearFecha(item.createdAt)}
                       </time>
                     </div>
                     <p className="mt-2 text-sm text-tinta/90 line-clamp-3">
-                      “{item.carta}”
+                      {item.respuesta}
                     </p>
                     <button
                       type="button"

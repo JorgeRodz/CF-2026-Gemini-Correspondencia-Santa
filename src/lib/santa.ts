@@ -6,6 +6,15 @@ export interface CartaInput {
   carta: string;
 }
 
+export interface CartaReciente {
+  id: string;
+  nombre: string;
+  ciudad: string;
+  respuesta: string;
+  createdAt: string;
+  carta?: string;
+}
+
 export interface CartaRegistro extends CartaInput {
   id: string;
   respuesta: string;

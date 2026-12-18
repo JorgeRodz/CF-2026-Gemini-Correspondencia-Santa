@@ -1,8 +1,8 @@
 import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
-import { CartaRegistro, MAX_CARTA_LENGTH } from "@/lib/santa";
-import { guardarCarta, obtenerCartasRecientes } from "@/lib/store";
+import { guardarCartaEnFirestore } from "@/lib/firestore";
+import { CartaReciente, MAX_CARTA_LENGTH } from "@/lib/santa";
 
 const MODEL_NAME = "gemini-3.8-flash";
 const GCP_PROJECT_ID = "gdp-event-o2u4m4";
@@ -50,11 +50,6 @@ async function generarRespuestaSanta({
   }
 
   return texto;
-}
-
-export async function GET() {
-  const cartas = obtenerCartasRecientes();
-  return NextResponse.json({ cartas }, { status: 200 });
 }
 
 export async function POST(request: Request) {
@@ -106,16 +101,26 @@ export async function POST(request: Request) {
     );
   }
 
-  const registro: CartaRegistro = {
-    id: randomUUID(),
+  let id: string = randomUUID();
+  try {
+    id = await guardarCartaEnFirestore({
+      nombre,
+      ciudad,
+      carta,
+      respuesta,
+    });
+  } catch (err) {
+    console.error("Error al guardar la carta en Firestore:", err);
+  }
+
+  const registro: CartaReciente = {
+    id,
     nombre,
     ciudad,
     carta,
     respuesta,
-    creadaEn: new Date().toISOString(),
+    createdAt: new Date().toISOString(),
   };
-
-  guardarCarta(registro);
 
   return NextResponse.json({ respuesta, carta: registro }, { status: 201 });
 }
