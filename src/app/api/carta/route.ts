@@ -1,0 +1,121 @@
+import { randomUUID } from "crypto";
+import { NextResponse } from "next/server";
+import { GoogleGenAI } from "@google/genai";
+import { CartaRegistro, MAX_CARTA_LENGTH } from "@/lib/santa";
+import { guardarCarta, obtenerCartasRecientes } from "@/lib/store";
+
+const MODEL_NAME = "gemini-3.8-flash";
+const GCP_PROJECT_ID = "gdp-event-o2u4m4";
+const GCP_LOCATION = "global";
+
+const ai = new GoogleGenAI({
+  vertexai: true,
+  project: GCP_PROJECT_ID,
+  location: GCP_LOCATION,
+});
+
+interface CartaRequestBody {
+  nombre?: unknown;
+  ciudad?: unknown;
+  carta?: unknown;
+}
+
+function limpiarTexto(valor: unknown): string {
+  return typeof valor === "string" ? valor.trim() : "";
+}
+
+async function generarRespuestaSanta({
+  nombre,
+  ciudad,
+  carta,
+}: {
+  nombre: string;
+  ciudad: string;
+  carta: string;
+}): Promise<string> {
+  const response = await ai.models.generateContent({
+    model: MODEL_NAME,
+    contents: `Nombre: ${nombre}\nCiudad: ${ciudad}\nCarta: ${carta}`,
+    config: {
+      systemInstruction:
+        "Eres Santa Claus respondiendo cartas desde el Polo Norte en español. " +
+        "Escribe una respuesta cálida, mágica, personalizada y breve (1 a 2 párrafos) " +
+        "dirigida por su nombre a quien escribe, mencionando su ciudad y respondiendo con cariño a lo que contó o pidió en su carta.",
+    },
+  });
+
+  const texto = response.text?.trim();
+  if (!texto) {
+    throw new Error("El modelo no devolvió texto en la respuesta.");
+  }
+
+  return texto;
+}
+
+export async function GET() {
+  const cartas = obtenerCartasRecientes();
+  return NextResponse.json({ cartas }, { status: 200 });
+}
+
+export async function POST(request: Request) {
+  let body: CartaRequestBody;
+
+  try {
+    body = (await request.json()) as CartaRequestBody;
+  } catch {
+    return NextResponse.json(
+      { error: "El cuerpo de la solicitud debe ser JSON válido." },
+      { status: 400 }
+    );
+  }
+
+  const nombre = limpiarTexto(body.nombre);
+  const ciudad = limpiarTexto(body.ciudad);
+  const carta = limpiarTexto(body.carta);
+
+  if (!nombre || !ciudad || !carta) {
+    return NextResponse.json(
+      {
+        error:
+          "Por favor completa tu nombre, tu ciudad y tu carta para Santa antes de enviarla.",
+      },
+      { status: 400 }
+    );
+  }
+
+  if (carta.length > MAX_CARTA_LENGTH) {
+    return NextResponse.json(
+      {
+        error: `Tu carta no puede superar los ${MAX_CARTA_LENGTH} caracteres (actual: ${carta.length}).`,
+      },
+      { status: 400 }
+    );
+  }
+
+  let respuesta: string;
+  try {
+    respuesta = await generarRespuestaSanta({ nombre, ciudad, carta });
+  } catch (err) {
+    console.error("Error al generar respuesta con Vertex AI:", err);
+    return NextResponse.json(
+      {
+        error:
+          "Los elfos tuvieron un problema al comunicarse con Santa. Intenta de nuevo en unos momentos.",
+      },
+      { status: 500 }
+    );
+  }
+
+  const registro: CartaRegistro = {
+    id: randomUUID(),
+    nombre,
+    ciudad,
+    carta,
+    respuesta,
+    creadaEn: new Date().toISOString(),
+  };
+
+  guardarCarta(registro);
+
+  return NextResponse.json({ respuesta, carta: registro }, { status: 201 });
+}
