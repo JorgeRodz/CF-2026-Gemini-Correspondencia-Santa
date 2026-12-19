@@ -10,31 +10,25 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
+        display: ["var(--font-display)", "Georgia", "serif"],
+        story: ["var(--font-story)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
+        script: ["var(--font-script)", "cursive"],
       },
       colors: {
-        pergamino: "rgb(var(--color-pergamino) / <alpha-value>)",
-        crema: "rgb(var(--color-crema) / <alpha-value>)",
-        papel: "rgb(var(--color-papel) / <alpha-value>)",
-        superficie: "rgb(var(--color-superficie) / <alpha-value>)",
-        nieve: "rgb(var(--color-nieve) / <alpha-value>)",
-        tinta: "rgb(var(--color-tinta) / <alpha-value>)",
-        rojoSanta: {
-          DEFAULT: "rgb(var(--color-rojo-santa) / <alpha-value>)",
-          oscuro: "rgb(var(--color-rojo-santa-oscuro) / <alpha-value>)",
-          claro: "rgb(var(--color-rojo-santa-claro) / <alpha-value>)",
+        parchment: "rgb(var(--color-parchment) / <alpha-value>)",
+        page: "rgb(var(--color-page) / <alpha-value>)",
+        linen: "rgb(var(--color-linen) / <alpha-value>)",
+        spruce: {
+          DEFAULT: "rgb(var(--color-spruce) / <alpha-value>)",
+          muted: "rgb(var(--color-spruce-muted) / <alpha-value>)",
         },
-        pino: {
-          DEFAULT: "rgb(var(--color-pino) / <alpha-value>)",
-          oscuro: "rgb(var(--color-pino-oscuro) / <alpha-value>)",
-          claro: "rgb(var(--color-pino-claro) / <alpha-value>)",
+        berry: {
+          DEFAULT: "rgb(var(--color-berry) / <alpha-value>)",
+          dark: "rgb(var(--color-berry-dark) / <alpha-value>)",
         },
-        dorado: {
-          DEFAULT: "rgb(var(--color-dorado) / <alpha-value>)",
-          brillo: "rgb(var(--color-dorado-brillo) / <alpha-value>)",
-          suave: "rgb(var(--color-dorado-suave) / <alpha-value>)",
-        },
+        gold: "rgb(var(--color-gold) / <alpha-value>)",
+        "border-warm": "rgb(var(--color-border-warm) / <alpha-value>)",
       },
     },
   },

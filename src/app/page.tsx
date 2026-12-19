@@ -14,32 +14,50 @@ export default async function HomePage() {
   }
 
   return (
-    <main className="min-h-screen bg-papel-antiguo px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-4 flex justify-end">
+    <div className="min-h-screen flex flex-col">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-6 sm:py-8 flex flex-col gap-8">
+        <div className="flex justify-end -mb-4">
           <ThemeToggle />
         </div>
 
-        <header className="mb-8 text-center sm:mb-10">
-          <div className="insignia">
-            <span aria-hidden="true">✨</span>
-            Servicio Postal del Polo Norte
+        {/* Banner ilustrado del Polo Norte */}
+        <header className="rounded-3xl overflow-hidden border border-border-warm bg-page shadow-sm">
+          <div className="relative">
+            <img
+              src="/images/image_1.png"
+              alt="Ilustración navideña de la oficina postal de Santa en el Polo Norte"
+              className="w-full h-64 sm:h-72 object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1B362C]/95 via-[#1B362C]/80 to-[#1B362C]/30 flex items-end p-6 sm:p-8">
+              <div className="max-w-2xl min-w-0 flex flex-col gap-2">
+                <span className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-berry text-white text-xs font-semibold tracking-wide shadow-sm">
+                  <span
+                    aria-hidden="true"
+                    className="material-symbols-outlined text-sm"
+                    style={{ fontVariationSettings: "'FILL' 1" }}
+                  >
+                    auto_stories
+                  </span>
+                  Servicio Postal del Polo Norte
+                </span>
+                <h1 className="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+                  La Correspondencia de Santa
+                </h1>
+                <p className="font-story text-sm sm:text-base text-white/95 text-pretty">
+                  Envía tu carta navideña directamente al taller de Santa y
+                  recibe una postal de respuesta personalizada.
+                </p>
+              </div>
+            </div>
           </div>
-          <h1 className="mt-4 font-serif text-3xl font-bold tracking-tight text-rojoSanta drop-shadow-sm sm:text-4xl lg:text-5xl">
-            La Correspondencia de Santa
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-base text-tinta/80 sm:text-lg">
-            Envía tu carta navideña directamente al taller de Santa y recibe una
-            postal de respuesta personalizada.
-          </p>
         </header>
 
         <BuzonSanta cartasIniciales={cartasIniciales} />
+      </main>
 
-        <footer className="mt-10 text-center text-xs font-medium text-tinta/60">
-          Hecho con espíritu navideño · Taller de Santa Claus
-        </footer>
-      </div>
-    </main>
+      <footer className="border-t border-border-warm py-5 px-6 text-center text-xs text-spruce-muted">
+        Hecho con espíritu navideño · Taller de Santa Claus
+      </footer>
+    </div>
   );
 }

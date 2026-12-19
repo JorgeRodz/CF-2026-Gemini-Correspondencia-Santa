@@ -38,27 +38,24 @@ export default function ThemeToggle() {
       aria-checked={oscuro}
       aria-label={oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
       title={oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-      className="group inline-flex items-center gap-2.5 rounded-full border border-dorado-brillo/40 bg-papel/80 py-1 pl-1 pr-3.5 text-xs font-semibold text-tinta/85 shadow-sm backdrop-blur-sm transition hover:border-dorado-brillo/70 hover:text-tinta focus:outline-none focus-visible:ring-4 focus-visible:ring-dorado/30"
+      className="group inline-flex items-center gap-2.5 rounded-full border border-border-warm bg-page/90 py-1 pl-1 pr-3.5 text-xs font-semibold text-spruce shadow-sm backdrop-blur-sm transition hover:border-gold/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold/30"
     >
-      {/* Pista del interruptor */}
       <span
         aria-hidden="true"
         className={`relative flex h-7 w-[52px] items-center rounded-full border transition-colors duration-300 ${
           oscuro
-            ? "border-dorado-brillo/30 bg-[#0B1220]"
-            : "border-dorado-brillo/40 bg-dorado-suave"
+            ? "border-border-warm bg-[#0C141E]"
+            : "border-border-warm bg-linen"
         }`}
       >
-        {/* Iconos de fondo */}
         <span className="absolute left-1.5 text-[11px] opacity-70">☀️</span>
         <span className="absolute right-1.5 text-[11px] opacity-70">🌙</span>
 
-        {/* Perilla deslizante */}
         <span
           className={`absolute top-1/2 flex h-[22px] w-[22px] -translate-y-1/2 items-center justify-center rounded-full text-[12px] shadow-md transition-all duration-300 ease-out ${
             oscuro
-              ? "left-[26px] bg-[#1C2840] ring-1 ring-dorado-brillo/40"
-              : "left-[2px] bg-white ring-1 ring-dorado-brillo/30"
+              ? "left-[26px] bg-[#1C2A3A] ring-1 ring-gold/40"
+              : "left-[2px] bg-white ring-1 ring-border-warm"
           }`}
         >
           {oscuro ? "🌙" : "☀️"}

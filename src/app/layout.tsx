@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Merriweather, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Caveat,
+  Fraunces,
+  Lora,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -8,10 +13,21 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const merriweather = Merriweather({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-serif",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-story",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-script",
   display: "swap",
 });
 
@@ -40,16 +56,20 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
+      lang="es-MX"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${merriweather.variable}`}
+      className={`${plusJakarta.variable} ${fraunces.variable} ${lora.variable} ${caveat.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+          rel="stylesheet"
+        />
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen font-sans antialiased bg-papel-antiguo text-tinta"
+        className="min-h-screen bg-parchment font-sans text-spruce antialiased selection:bg-berry/15 selection:text-berry"
       >
         {children}
       </body>

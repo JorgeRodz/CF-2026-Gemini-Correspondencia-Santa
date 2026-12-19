@@ -3,91 +3,55 @@
 @tailwind utilities;
 
 /* ============================================================
-   Tokens de color (RGB sin comas para soportar opacidad Tailwind)
+   Tokens de color — Concepto: Libro Navideño Ilustrado
    ============================================================ */
 
-/* ☀️ Modo claro: pergamino cálido, rojo Santa y verde pino */
+/* Modo claro */
 :root {
   color-scheme: light;
 
-  --color-pergamino: 244 235 215;
-  --color-crema: 233 219 191;
-  --color-papel: 251 246 234;
-  --color-superficie: 255 252 245;
-  --color-tinta: 38 28 21;
-  --color-nieve: 255 251 242;
-  --color-sombra: 92 58 20;
-
-  --color-rojo-santa: 128 22 30;
-  --color-rojo-santa-oscuro: 92 12 19;
-  --color-rojo-santa-claro: 252 234 233;
-  --color-pino: 18 74 44;
-  --color-pino-oscuro: 10 48 28;
-  --color-pino-claro: 228 242 233;
-  --color-dorado: 122 82 0;
-  --color-dorado-brillo: 184 134 45;
-  --color-dorado-suave: 241 228 196;
-
-  /* Fondos de acciones (botones y pestañas activas) */
-  --accion-rojo: 128 22 30;
-  --accion-rojo-hover: 102 15 22;
-  --accion-pino: 18 74 44;
-  --accion-pino-hover: 12 56 32;
+  --color-parchment: 255 248 238;      /* #FFF8EE */
+  --color-page: 255 255 255;           /* #FFFFFF */
+  --color-linen: 242 228 206;          /* #F2E4CE */
+  --color-spruce: 27 54 44;            /* #1B362C */
+  --color-spruce-muted: 77 101 91;     /* #4D655B */
+  --color-berry: 178 40 47;            /* #B2282F */
+  --color-berry-dark: 143 30 36;       /* #8F1E24 */
+  --color-gold: 140 100 24;            /* #8C6418 */
+  --color-border-warm: 223 203 176;    /* #DFCBB0 */
 }
 
-/* 🌙 Modo oscuro: noche polar azul profundo con acentos cálidos */
+/* Modo oscuro */
 .dark {
   color-scheme: dark;
 
-  --color-pergamino: 11 18 32;
-  --color-crema: 28 40 60;
-  --color-papel: 18 27 44;
-  --color-superficie: 12 20 34;
-  --color-tinta: 238 232 218;
-  --color-nieve: 255 249 238;
-  --color-sombra: 0 0 0;
-
-  --color-rojo-santa: 236 112 118;
-  --color-rojo-santa-oscuro: 248 150 154;
-  --color-rojo-santa-claro: 66 22 30;
-  --color-pino: 118 206 154;
-  --color-pino-oscuro: 150 222 180;
-  --color-pino-claro: 18 48 38;
-  --color-dorado: 236 196 116;
-  --color-dorado-brillo: 196 156 82;
-  --color-dorado-suave: 46 42 34;
-
-  --accion-rojo: 178 42 52;
-  --accion-rojo-hover: 200 56 66;
-  --accion-pino: 30 112 70;
-  --accion-pino-hover: 38 132 84;
+  --color-parchment: 12 20 30;         /* #0C141E */
+  --color-page: 19 30 43;              /* #131E2B */
+  --color-linen: 28 42 58;             /* #1C2A3A */
+  --color-spruce: 243 238 229;         /* #F3EEE5 */
+  --color-spruce-muted: 168 184 176;   /* #A8B8B0 */
+  --color-berry: 214 72 80;            /* #D64850 */
+  --color-berry-dark: 184 52 60;       /* #B8343C */
+  --color-gold: 222 180 96;            /* #DEB460 */
+  --color-border-warm: 46 64 82;       /* #2E4052 */
 }
 
-/* ============================================================
-   Base
-   ============================================================ */
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: rgb(var(--color-pergamino));
-    color: rgb(var(--color-tinta));
+    background-color: rgb(var(--color-parchment));
+    color: rgb(var(--color-spruce));
     transition:
       background-color 0.3s ease,
       color 0.3s ease;
   }
 
-  ::selection {
-    background-color: rgb(var(--color-rojo-santa) / 0.22);
-    color: rgb(var(--color-tinta));
-  }
-
-  /* Barras de desplazamiento acordes al tema */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgb(var(--color-dorado-brillo) / 0.55) transparent;
+    scrollbar-color: rgb(var(--color-border-warm)) transparent;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -103,180 +67,24 @@
   }
 }
 
-/* ============================================================
-   Componentes reutilizables
-   ============================================================ */
-@layer components {
-  /* Paneles principales */
-  .tarjeta {
-    @apply rounded-2xl border border-dorado-brillo/35 bg-papel/95 p-6 backdrop-blur-sm transition-colors duration-300 sm:p-7;
-    box-shadow:
-      0 1px 2px rgb(var(--color-sombra) / 0.06),
-      0 18px 40px -18px rgb(var(--color-sombra) / 0.28);
-  }
-  .dark .tarjeta {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.05),
-      0 0 0 1px rgb(var(--color-dorado-brillo) / 0.05),
-      0 24px 50px -22px rgb(0 0 0 / 0.75);
-  }
-
-  /* Campos de formulario */
-  .campo {
-    @apply mt-1.5 w-full rounded-xl border border-dorado-brillo/35 bg-superficie px-3.5 py-2.5 text-base text-tinta transition placeholder:text-tinta/45 hover:border-dorado-brillo/60 focus:border-rojoSanta/70 focus:outline-none focus:ring-4 focus:ring-rojoSanta/15;
-    box-shadow: inset 0 1px 2px rgb(var(--color-sombra) / 0.06);
-  }
-  .dark .campo {
-    box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.4);
-  }
-
-  /* Chips de sugerencias */
-  .chip {
-    @apply rounded-full border border-dorado-brillo/45 bg-dorado-suave/70 px-3 py-1 text-left text-xs font-medium text-tinta/90 transition hover:-translate-y-px hover:border-pino/60 hover:bg-pino-claro hover:text-tinta focus:outline-none focus-visible:ring-2 focus-visible:ring-pino/40;
-  }
-
-  /* Botón principal */
-  .btn-primario {
-    @apply w-full rounded-xl px-5 py-3 text-base font-semibold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-rojoSanta/30 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
-    background-color: rgb(var(--accion-rojo));
-    color: rgb(var(--color-nieve));
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.15),
-      0 8px 18px -8px rgb(var(--accion-rojo) / 0.7);
-  }
-  .btn-primario:hover:not(:disabled) {
-    background-color: rgb(var(--accion-rojo-hover));
-  }
-
-  /* Pestañas */
-  .tablist {
-    @apply inline-flex rounded-xl border border-dorado-brillo/25 bg-crema/70 p-1;
-  }
-  .tab {
-    @apply rounded-lg px-3.5 py-1.5 text-sm font-semibold text-tinta/70 transition hover:text-tinta focus:outline-none focus-visible:ring-2 focus-visible:ring-dorado/50;
-  }
-  .tab-activa-rojo,
-  .tab-activa-pino {
-    color: rgb(var(--color-nieve));
-    box-shadow: 0 4px 10px -4px rgb(var(--color-sombra) / 0.45);
-  }
-  .tab-activa-rojo {
-    background-color: rgb(var(--accion-rojo));
-  }
-  .tab-activa-pino {
-    background-color: rgb(var(--accion-pino));
-  }
-
-  /* Superficies internas (extracto de carta, estampilla) */
-  .superficie-suave {
-    @apply rounded-xl border border-dorado-brillo/30 bg-superficie;
-  }
-
-  /* Mensaje de error */
-  .alerta-error {
-    @apply rounded-xl border border-rojoSanta/30 bg-rojoSanta-claro px-4 py-3 text-sm font-semibold text-rojoSanta-oscuro;
-  }
-
-  /* Estados vacíos y de carga */
-  .estado-vacio {
-    @apply flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-dorado-brillo/45 bg-pergamino/60 px-6 text-center;
-  }
-
-  /* Elementos de la lista de cartas recientes */
-  .item-carta {
-    @apply rounded-xl border border-dorado-brillo/25 bg-pergamino/60 p-4 transition hover:-translate-y-0.5 hover:border-dorado-brillo/50 hover:bg-pergamino;
-  }
-  .item-carta:hover {
-    box-shadow: 0 10px 24px -14px rgb(var(--color-sombra) / 0.45);
-  }
-
-  /* Insignia del encabezado */
-  .insignia {
-    @apply inline-flex items-center gap-2 rounded-full border border-dorado-brillo/50 bg-dorado-suave/80 px-4 py-1 text-xs font-bold uppercase tracking-wider text-pino shadow-sm;
-  }
-
-  /* Interior de la postal */
-  .postal-interior {
-    @apply rounded-xl bg-pergamino p-5 sm:p-7;
-  }
-  .dark .postal-interior {
-    background-color: rgb(var(--color-papel));
-  }
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
 }
 
-/* ============================================================
-   Fondos y decoraciones
-   ============================================================ */
-
-/* ☀️ Papel de carta antiguo con viñeta cálida y destellos festivos */
-.bg-papel-antiguo {
-  background-color: rgb(var(--color-pergamino));
-  background-image:
-    radial-gradient(circle at 8% 0%, rgba(128, 22, 30, 0.08) 0%, transparent 38%),
-    radial-gradient(circle at 92% 8%, rgba(18, 74, 44, 0.08) 0%, transparent 40%),
-    radial-gradient(ellipse at center, rgba(251, 246, 234, 0.75) 0%, rgba(226, 208, 174, 0.55) 100%),
-    repeating-linear-gradient(
-      0deg,
-      rgba(122, 82, 0, 0.03) 0px,
-      rgba(122, 82, 0, 0.03) 1px,
-      transparent 1px,
-      transparent 28px
-    );
-  background-attachment: fixed;
-}
-
-/* 🌙 Cielo nocturno del Polo Norte con aurora y estrellas */
-.dark .bg-papel-antiguo {
-  background-color: rgb(var(--color-pergamino));
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
-    radial-gradient(1px 1px at 27% 62%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 44% 12%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
-    radial-gradient(1px 1px at 63% 38%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 78% 22%, rgba(255, 255, 255, 0.65) 50%, transparent 51%),
-    radial-gradient(1px 1px at 88% 70%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
-    radial-gradient(1px 1px at 6% 82%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
-    radial-gradient(1px 1px at 52% 88%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
-    radial-gradient(ellipse 80% 45% at 20% -5%, rgba(46, 170, 120, 0.22) 0%, transparent 70%),
-    radial-gradient(ellipse 70% 40% at 85% -10%, rgba(110, 90, 200, 0.18) 0%, transparent 70%),
-    radial-gradient(ellipse at 50% 120%, rgba(236, 196, 116, 0.08) 0%, transparent 60%),
-    linear-gradient(180deg, #0b1220 0%, #0e1729 55%, #0b1220 100%);
-  background-attachment: fixed;
-}
-
-/* Borde clásico de correo aéreo navideño */
-.borde-postal {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #80161e 0px,
-    #80161e 12px,
-    #fbf6ea 12px,
-    #fbf6ea 18px,
-    #124a2c 18px,
-    #124a2c 30px,
-    #b8862d 30px,
-    #b8862d 34px,
-    #fbf6ea 34px,
-    #fbf6ea 40px
+.ruled-paper {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 27px,
+    rgb(var(--color-border-warm) / 0.45) 28px
   );
-  box-shadow: 0 18px 40px -18px rgb(var(--color-sombra) / 0.35);
-}
-
-.dark .borde-postal {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #c2404a 0px,
-    #c2404a 12px,
-    #121b2c 12px,
-    #121b2c 18px,
-    #2f9a62 18px,
-    #2f9a62 30px,
-    #d4a85a 30px,
-    #d4a85a 34px,
-    #121b2c 34px,
-    #121b2c 40px
-  );
-  box-shadow:
-    0 0 0 1px rgba(236, 196, 116, 0.12),
-    0 24px 50px -20px rgba(0, 0, 0, 0.8);
+  background-size: 100% 28px;
+  line-height: 28px;
 }
