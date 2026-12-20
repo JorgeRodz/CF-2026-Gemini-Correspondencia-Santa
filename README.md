@@ -69,7 +69,7 @@ Si Firestore falla, el error queda en los logs y la persona igual ve la respuest
 
 **`POST /api/carta`**: recibe `{ nombre, ciudad, carta }` y devuelve la respuesta de Santa.
 
-**`GET /api/cartas`**: devuelve las 20 cartas más recientes, ordenadas por `createdAt` de más nueva a más vieja. Solo regresa `id`, `nombre`, `ciudad`, `respuesta` y `createdAt`. El texto original de la carta no se expone.
+**`GET /api/cartas`**: devuelve las 20 cartas más recientes, ordenadas por `createdAt` de más nueva a más vieja (`id`, `nombre`, `ciudad`, `carta`, `respuesta` y `createdAt`).
 
 Cada documento en `cartas` tiene:
 

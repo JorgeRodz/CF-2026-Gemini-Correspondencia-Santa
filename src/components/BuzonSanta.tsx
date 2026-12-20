@@ -409,6 +409,23 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
                   </div>
                 </div>
 
+                {postalActual.carta && (
+                  <div className="rounded-xl border border-border-warm bg-parchment/70 p-4 sm:p-5 flex flex-col gap-1.5">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-gold">
+                      <span
+                        aria-hidden="true"
+                        className="material-symbols-outlined text-sm"
+                      >
+                        history_edu
+                      </span>
+                      Carta de {postalActual.nombre}
+                    </span>
+                    <p className="font-story italic text-sm sm:text-[15px] leading-relaxed text-spruce/90 text-pretty">
+                      “{postalActual.carta}”
+                    </p>
+                  </div>
+                )}
+
                 <div className="font-story text-base sm:text-[17px] leading-relaxed text-spruce max-w-prose flex flex-col gap-4 text-pretty">
                   {postalActual.respuesta
                     .split(/\n+/)
@@ -417,15 +434,6 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
                       <p key={idx}>{parrafo}</p>
                     ))}
                 </div>
-
-                {postalActual.carta && (
-                  <div className="rounded-xl border border-border-warm bg-parchment/70 p-4 text-sm text-spruce-muted">
-                    <span className="font-semibold text-spruce">
-                      Tu carta:
-                    </span>{" "}
-                    “{postalActual.carta}”
-                  </div>
-                )}
 
                 <div className="flex flex-wrap items-end justify-between gap-4 pt-4 border-t border-border-warm">
                   <div className="flex flex-col">
@@ -508,7 +516,7 @@ export default function BuzonSanta({ cartasIniciales }: BuzonSantaProps) {
                       </time>
                     </div>
                     <p className="text-xs text-spruce-muted line-clamp-2 font-story">
-                      {item.respuesta}
+                      {item.carta ? `“${item.carta}”` : item.respuesta}
                     </p>
                     <button
                       type="button"

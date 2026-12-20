@@ -52,7 +52,6 @@ export async function guardarCartaEnFirestore({
 
 /**
  * Obtiene las cartas más recientes ordenadas por createdAt descendente.
- * Devuelve únicamente id, nombre, ciudad, respuesta y createdAt.
  */
 export async function obtenerCartasRecientesFirestore(
   limite: number = LIMITE_CARTAS_RECIENTES
@@ -70,6 +69,7 @@ export async function obtenerCartasRecientesFirestore(
       id: doc.id,
       nombre: typeof data.nombre === "string" ? data.nombre : "",
       ciudad: typeof data.ciudad === "string" ? data.ciudad : "",
+      carta: typeof data.carta === "string" ? data.carta : "",
       respuesta: typeof data.respuesta === "string" ? data.respuesta : "",
       createdAt: normalizarTimestamp(data.createdAt),
     };
